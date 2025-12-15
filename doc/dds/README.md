@@ -1,6 +1,6 @@
 # Data Download from NGI using DDS
 
-- Last modified: 2025-12-10 12:05:55
+- Last modified: 2025-12-15 15:35:20
 - Sign: nylander
 
 ## Background
@@ -94,6 +94,14 @@ when *data is ordered* (**TODO:** add details).
 **Note** You need to supply your registered user, password, and one-time-code
 (code send by email) when performing the commands below.  See here for account
 details: <https://scilifelabdatacentre.github.io/dds_cli/#get-an-account>.
+
+Login
+
+    $ dds auth login
+
+List projects
+
+    $ dds project ls
 
 List project content
 
