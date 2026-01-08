@@ -8,7 +8,7 @@
 Make sure to join the Naturhistoriska organization on GitHub:
 <https://github.com/Naturhistoriska> Basically, create a personal account on
 GitHub, then fill out
-[Bestallningsblankett-2017-V2.pdf](./Bestallningsblankett-2017-V2.pdf) (don't
+[Bestallningsblankett-2017-V2.pdf](Bestallningsblankett-2017-V2.pdf) (don't
 forget your GitHub user name) and send to Dept. head. Tell JN when approved.
 
 Also make sure to be added to the github team `NRM-DNA-lab` within the
