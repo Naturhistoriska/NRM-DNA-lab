@@ -36,7 +36,7 @@ General procedure (please see [`doc/github/README.md`](doc/github/README.md) for
 
 Meta data about the samples. This information is crucial in the workflows, and
 will be used in the [database submission
-step](#10-data-submission-to-public-databases).  Important is to start a
+step](#data-submission-to-public-databases).  Important is to start a
 project by providing the user with a sample sheet to be filled in before
 starting any lab work.  The same sheet can then be used for ordering data from
 NGI, running bioinformatic workflows, and submitting relevant data to public
