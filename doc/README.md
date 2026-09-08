@@ -11,3 +11,4 @@
 - [ngi](ngi)
 - [qc](qc)
 - [ssh](ssh)
+- [virtual environments](venv)
