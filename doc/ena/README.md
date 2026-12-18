@@ -1,6 +1,6 @@
 # ENA Data Submission
 
-- Last modified: 2026-12-18 13:20:16
+- Last modified: 2026-12-18 13:24:06
 - Sign: nylander
 
 ## Description
@@ -72,7 +72,7 @@ Then see
 Links: <https://ena-docs.readthedocs.io/en/latest/submit/reads.html>,
 <https://networklessons.com/uncategorized/lftp-stuck-making-data-connection>
 
-1. Get an ENA-formatted file with file names and descriptions from user
+1. **Get an ENA-formatted file with file names and descriptions from user**
 
    Template file can be downloaded here:
    <https://www.ebi.ac.uk/ena/submit/webin/read-submission> (then choose
@@ -84,7 +84,7 @@ Links: <https://ena-docs.readthedocs.io/en/latest/submit/reads.html>,
    `reverse_file_md5`), or seen in this example
    [`ENA_fastq2_template_XXXXX.tsv`](ENA_fastq2_template_XXXXX.tsv).
 
-2. Fill out the columns in the template
+2. **Fill out the columns in the template**
 
    One example can be found here:
    [`ENA_fastq2_template_Azure.tsv`](ENA_fastq2_template_Azure.tsv)
@@ -98,7 +98,7 @@ Links: <https://ena-docs.readthedocs.io/en/latest/submit/reads.html>,
    the file.  After read files are uploaded, the tsv file is uploaded and all
    files are validated (given that samples were successfully registered).
 
-3. Gather files as symlinks into one folder
+3. **Gather files as symlinks into one folder**
 
    This step assumes that all fastq-file names are unique.
 
@@ -144,7 +144,7 @@ Links: <https://ena-docs.readthedocs.io/en/latest/submit/reads.html>,
             ln -s "$fil"
           done < files.txt
 
-4. Calculate MD5 sums
+4. **Calculate MD5 sums**
 
    Note: `parallel` is currently, 12 jul 2023, not installed globally on nrmdna01.nrm.se
 
@@ -154,11 +154,11 @@ Links: <https://ena-docs.readthedocs.io/en/latest/submit/reads.html>,
         $ sed -i 's#./##' *.md5
         $ cat *.md5 > MD5SUMS
 
-5. Create the fastq-submit file
+5. **Create the fastq-submit file**
 
    TEXT HERE (to create, e.g., the `PRJEB64275.tsv` from `ENA_fastq2_template_1699967766479.tsv`)
 
-6. Upload fastq files to ENA server using `lftp mirror`
+6. **Upload fastq files to ENA server using `lftp mirror`**
 
    To hide the password, the recommended method is:
     - Create a file `~/.netrc`, with the following content (one line):
@@ -182,7 +182,7 @@ Links: <https://ena-docs.readthedocs.io/en/latest/submit/reads.html>,
             lftp> mirror -v -p -c -R -P 10 -L --dry-run -f *.fastq.gz
             lftp> mirror -v -p -c -R -P 10 -L -f *.fastq.gz
 
-7. Upload and validate tsv file
+7. **Upload and validate tsv file**
 
    In this step, the sample-specific fastq files will be linked to the samples
    that we provided in Step 2 ([Register samples](../metadata/README.md)).
