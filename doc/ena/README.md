@@ -1,6 +1,6 @@
 # ENA Data Submission
 
-- Last modified: 2026-12-18 13:27:20
+- Last modified: 2026-12-18 13:48:08
 - Sign: nylander
 
 ## Description
@@ -118,7 +118,7 @@ Links: <https://ena-docs.readthedocs.io/en/latest/submit/reads.html>,
    General command to write symbolic links to fastq files (file ending
    `.fastq.gz`) from a NGI Delivery folder to the current working directory:
 
-        $ find /full/path/to/your/NGI/sequence/delifery/folder \
+        $ find /full/path/to/your/NGI/sequence/delivery/folder \
             -type f -name '*.fastq.gz' -exe ln -s {} \;
 
    Reminder: You might not want all of the gathered fastq files to be uploaded
