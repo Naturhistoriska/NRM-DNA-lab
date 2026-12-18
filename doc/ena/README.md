@@ -1,9 +1,11 @@
 # ENA Data Submission
 
-- Last modified: 2025-12-09 11:09:35
+- Last modified: 2026-12-18 12:46:23
 - Sign: nylander
 
 ## Description
+
+(Note: *work in progress...*)
 
 In addition to the fastq files that needs to be submitted, we need metadata
 information (for the fastq files), but also information on the study from the
@@ -18,6 +20,8 @@ The necessary pieces of information is listed below.
 - [ ] Detailed study abstract (from PI)
 
 ## 0. ENA Webin portal
+
+Make sure you can login to the ENA webin portal:
 
 <https://www.ebi.ac.uk/ena/submit/webin/login>
 
@@ -56,18 +60,20 @@ This accession number is called the study accession.*
 
 ## 2. Register samples
 
-- [ ] Get sample sheet from PI! See [metadata](../metadata/README.md).
+- [ ] Get sample sheet from PI! See the README for [metadata](../metadata/README.md).
 
 Then see
-<https://ena-docs.readthedocs.io/en/latest/submit/samples.html>,
-<https://ena-docs.readthedocs.io/en/latest/submit/samples/interactive.html>
+
+- <https://ena-docs.readthedocs.io/en/latest/submit/samples.html>
+- <https://ena-docs.readthedocs.io/en/latest/submit/samples/interactive.html>
 
 ## 3. Upload raw reads
 
-<https://ena-docs.readthedocs.io/en/latest/submit/reads.html>,
+Links: <https://ena-docs.readthedocs.io/en/latest/submit/reads.html>,
 <https://networklessons.com/uncategorized/lftp-stuck-making-data-connection>
 
-1. Get an ENA-formatted file with file names and descriptions from user.
+1. Get an ENA-formatted file with file names and descriptions from user
+
    Template file can be downloaded here:
    <https://www.ebi.ac.uk/ena/submit/webin/read-submission> (then choose
    **Download spreadsheet template for Read submission**, **Please select file
@@ -78,10 +84,12 @@ Then see
    `reverse_file_md5`), or seen in this example
    [`ENA_fastq2_template_XXXXX.tsv`](ENA_fastq2_template_XXXXX.tsv).
 
-2. Fill out the columns in the template. One example can be found here:
+2. Fill out the columns in the template
+
+   One example can be found here:
    [`ENA_fastq2_template_Azure.tsv`](ENA_fastq2_template_Azure.tsv)
 
-TEXT HERE
+   TEXT HERE
 
    Important: For the next step, we assume that the columns `forward_file_md5`
    and `reverse_file_md5` are empty, but that the rest of the columns
@@ -92,28 +100,53 @@ TEXT HERE
 
 3. Gather files as symlinks into one folder
 
-On nrmdna01.nrm.se:
+   This step assumes that all fastq-file names are unique.
+
+   The task is to create a file content where we gather fastq files that
+   corresponds to specific sample.  Depending on the sequenceing strategy, a
+   sample may have one, two (paired-end) or several pairs.  Exacly how the file
+   can be created is thus dependent on the input. The instructions below are
+   not complete, but may get you going.
+
+   A good general tip is, however, to gather your sequence files in one folder
+   (given that the file names are unique), and to do so as symbolic links to
+   save space. Having them in the same folder also make it easy to upload them
+   to ENA. Below is an example using `find`. Following is also a stub on how to
+   preoceed given an `ENA_fastq2_template` file that you already filled in, at
+   least partly.
+
+   General command to write symbolic links to fastq files (file ending
+   `.fastq.gz`) from a NGI Delivery folder to the current working directory:
+
+        $ find /full/path/to/your/NGI/sequence/delifery/folder \
+            -type f -name '*.fastq.gz' -exe ln -s {} \;
+
+   Reminder: You might not want all of the gathered fastq files to be uploaded
+   to ENA. So it is very important to filter (remove) those that shouldn't be
+   included before the final lftp-step!
+
+   Stub to start from an `ENA_fastq2_template` file (filled with required
+   information, see above) to gather only the files you need:
+
+   On nrmdna01.nrm.se:
 
         $ myfolder='/projects/BIO-projects/johanyla/tmp/submission'
-        $ myfile='ENA_fastq2_template_1699967766479.tsv'
+        $ myfile='/path/to/ENA_fastq2_template_1699967766479.tsv'
 
         $ mkdir -p "$myfolder"
         $ cd "$myfolder"
         $ cp "$myfile" "$myfile".bkp
 
-TEXT HERE
-
-
-
         $ grep -E -v '^FileType|sample' "$myfile" | awk '{print $12"\n"$13}' > files.txt
-        $ sed -i 's#/dnadata#/backup#' files.txt # Add correct search/replace depending on the folder structure on nrmdna01.nrm.se
+        # Add correct search/replace depending on the folder structure on nrmdna01.nrm.se:
+        $ sed -i 's#/dnadata#/backup#' files.txt
         $ while read -r fil ; do
             ln -s "$fil"
           done < files.txt
 
 4. Calculate MD5 sums
 
-Note: `parallel` is currently, 12 jul 2023, not installed globally on nrmdna01.nrm.se
+   Note: `parallel` is currently, 12 jul 2023, not installed globally on nrmdna01.nrm.se
 
         $ screen -S md5
         $ cd "$myfolder"
@@ -123,23 +156,39 @@ Note: `parallel` is currently, 12 jul 2023, not installed globally on nrmdna01.n
 
 5. Create the fastq-submit file
 
-TEXT HERE
+   TEXT HERE (to create, e.g., the `PRJEB64275.tsv` from `ENA_fastq2_template_1699967766479.tsv`)
 
-6. Submit to ENA server using lftp mirror
+6. Upload fastq files to ENA server using `lftp mirror`
 
-        $ cd /projects/BIO-projects/johanyla/tmp/submission
-        $ screen -S ena
-        $ mypassword="XXXX"
-        $ lftp -e "set ftp:ssl-allow off;" -u Webin-65361,"$mypassword" webin2.ebi.ac.uk
-        lftp> mirror -v -p -c -R -P 10 -L --dry-run -f *.fastq.gz
-        lftp> mirror -v -p -c -R -P 10 -L -f *.fastq.gz
+   To hide the password, the recommended method is:
+    - Create a file '~/.netrc`, with the following content (one line):
+
+            machine webin2.ebi.ac.uk login YOURUSER password YOURPASSWORD
+
+      and where you substitute `YOURUSER` and `YOURPASSORD` with the
+      credentials used by NRM-DNA-lab (or as desired).
+    - **Most important: Make sure this file have very restricted permissions:**
+
+            $ chmod 600 ~/.netrc
+
+    - Then change directory to where you have your fastq files, start a screen
+      session, and connect to ENA:
+
+            $ cd /projects/BIO-projects/johanyla/tmp/submission
+            $ screen -S ena
+            $ lftp -e "set ftp:ssl-allow off;" webin2.ebi.ac.uk
+            lftp> mirror -v -p -c -R -P 10 -L --dry-run -f *.fastq.gz
+            lftp> mirror -v -p -c -R -P 10 -L -f *.fastq.gz
 
 7. Upload and validate tsv file
 
-Open <https://www.ebi.ac.uk/ena/submit/webin/read-submission>,
-click on "Upload filled spreadsheet template for Read submission" and
-"Upload filled spreadsheet template for Read submission".
-Select your study register tsv file (e.g. `PRJEB64275.tsv`).
+   In this step, the sample-specific fastq files will be linked to the samples
+   that we provided in Step 2 ([Register samples](../metadata/README.md)).
+
+   Open <https://www.ebi.ac.uk/ena/submit/webin/read-submission>,
+   click on "Upload filled spreadsheet template for Read submission" and
+   "Upload filled spreadsheet template for Read submission".
+   Select your study register tsv file (e.g. `PRJEB64275.tsv`).
 
 ### Links
 
