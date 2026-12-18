@@ -1,6 +1,6 @@
 # ENA Data Submission
 
-- Last modified: 2026-12-18 13:24:06
+- Last modified: 2026-12-18 13:27:20
 - Sign: nylander
 
 ## Description
@@ -145,8 +145,6 @@ Links: <https://ena-docs.readthedocs.io/en/latest/submit/reads.html>,
           done < files.txt
 
 4. **Calculate MD5 sums**
-
-   Note: `parallel` is currently, 12 jul 2023, not installed globally on nrmdna01.nrm.se
 
         $ screen -S md5
         $ cd "$myfolder"
