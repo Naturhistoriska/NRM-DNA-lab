@@ -1,6 +1,6 @@
 # ENA Data Submission
 
-- Last modified: 2026-12-18 12:46:23
+- Last modified: 2026-12-18 13:13:29
 - Sign: nylander
 
 ## Description
@@ -161,7 +161,7 @@ Links: <https://ena-docs.readthedocs.io/en/latest/submit/reads.html>,
 6. Upload fastq files to ENA server using `lftp mirror`
 
    To hide the password, the recommended method is:
-    - Create a file '~/.netrc`, with the following content (one line):
+    - Create a file `~/.netrc`, with the following content (one line):
 
             machine webin2.ebi.ac.uk login YOURUSER password YOURPASSWORD
 
