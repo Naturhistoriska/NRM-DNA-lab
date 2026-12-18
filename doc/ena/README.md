@@ -1,6 +1,6 @@
 # ENA Data Submission
 
-- Last modified: 2026-12-18 13:13:29
+- Last modified: 2026-12-18 13:20:16
 - Sign: nylander
 
 ## Description
@@ -172,7 +172,9 @@ Links: <https://ena-docs.readthedocs.io/en/latest/submit/reads.html>,
             $ chmod 600 ~/.netrc
 
     - Then change directory to where you have your fastq files, start a screen
-      session, and connect to ENA:
+      session, connect to ENA, and finally start the upload from the current
+      working directory. Final reminder: make sure you only have the files that
+      you do intend to upload in your directory.
 
             $ cd /projects/BIO-projects/johanyla/tmp/submission
             $ screen -S ena
